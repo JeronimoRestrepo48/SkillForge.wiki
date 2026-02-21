@@ -2,8 +2,6 @@
 
 ## 1. Justificación de la estructura de carpetas elegida
 
-### Texto propuesto
-
 SkillForge está organizado por **dominios de negocio** y por **capas**, de forma que el núcleo (dominio y aplicación) quede desacoplado de la presentación (vistas web y API).
 
 - **`config/`**  
