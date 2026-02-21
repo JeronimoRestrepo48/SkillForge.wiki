@@ -35,11 +35,7 @@ Esta estructura permite:
 
 ## 2. Diagrama de secuencia de la funcionalidad más compleja implementada
 
-**Título sugerido en la Wiki:** *Diagrama de secuencia — Checkout y confirmación de pago*
-
 La funcionalidad más compleja es el **flujo de checkout**: crear orden pendiente desde el carrito, redirigir a la pasarela de pago (simulada), procesar retorno (éxito/fallo/cancelación) y, en caso de éxito, confirmar la orden (inscripciones, accesos a certificaciones, descuento de cupos y vaciado del carrito).
-
-A continuación el diagrama en texto (Mermaid) para pegar en la Wiki. GitHub y muchas wikis renderizan Mermaid.
 
 ```mermaid
 sequenceDiagram
@@ -92,10 +88,6 @@ sequenceDiagram
 ---
 
 ## 3. Cómo el sistema está preparado para un API Gateway (visión de escalabilidad)
-
-**Título sugerido en la Wiki:** *API Gateway y escalabilidad*
-
-### Texto propuesto
 
 El backend de SkillForge está pensado para que un **API Gateway** (Kong, AWS API Gateway, Azure API Management, Nginx, etc.) pueda sentarse delante de uno o varios servicios sin cambiar la lógica de negocio.
 
