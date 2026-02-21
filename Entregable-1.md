@@ -1,8 +1,4 @@
-# Contenido requerido para la Wiki del repositorio (Entregable 1)
 
-Según el documento *Entregable_1.pdf*, la entrega se formaliza con una **Wiki técnica** que debe incluir los tres puntos siguientes. Este archivo es el contenido que debe llevarse a la Wiki del repo (por ejemplo como páginas *Home*, *Estructura del proyecto*, *Diagrama de secuencia* y *API Gateway*).
-
----
 
 ## 1. Justificación de la estructura de carpetas elegida
 
@@ -97,8 +93,6 @@ sequenceDiagram
 
 **Resumen:** La vista no contiene lógica de negocio; solo obtiene el carrito y el cupón, llama a `crear_orden_pendiente_desde_carrito` y redirige. En el retorno, valida el token y llama a `confirmar_pago_orden` o `marcar_pago_fallido_orden`. Toda la creación de órdenes, ítems, pagos, facturas, inscripciones y accesos está encapsulada en el Service Layer (`order_service`).
 
-Si la Wiki no soporta Mermaid, se puede incluir el mismo flujo como lista numerada o como imagen exportada desde una herramienta (Draw.io, PlantUML, etc.).
-
 ---
 
 ## 3. Cómo el sistema está preparado para un API Gateway (visión de escalabilidad)
@@ -125,17 +119,3 @@ El backend de SkillForge está pensado para que un **API Gateway** (Kong, AWS AP
   Si se quisiera separar en microservicios (por ejemplo “Catálogo”, “Transacciones”, “Usuarios”), la estructura actual por dominios y servicios facilita extraer cada app a su propio proyecto y exponer cada uno detrás del Gateway con prefijos distintos (por ejemplo `https://api.ejemplo.com/catalog/`, `https://api.ejemplo.com/transactions/`). El Gateway se encargaría de enrutar, limitar tasa y centralizar CORS y logs.
 
 En resumen: la aplicación ya ofrece una API REST con JWT y rutas por dominio; la ausencia de lógica en vistas y el uso de un Service Layer único permiten añadir un API Gateway delante del backend actual y, si se desea, evolucionar hacia varios backends o microservicios sin reescribir la lógica de negocio.
-
----
-
-## Cómo publicar esto en la Wiki de GitHub
-
-1. En el repositorio, pestaña **Wiki** → **Create the first page** o **New Page**.
-2. Crear páginas por ejemplo:
-   - **Home:** breve descripción del proyecto y enlaces a “Estructura del proyecto”, “Diagrama de secuencia” y “API Gateway”.
-   - **Estructura del proyecto:** copiar la sección 1 de este documento.
-   - **Diagrama de secuencia:** copiar la sección 2 (incluir el bloque Mermaid o la imagen).
-   - **API Gateway:** copiar la sección 3.
-3. Ajustar formato (encabezados, listas) al editor de la Wiki y guardar.
-
-Este contenido cumple con lo que el Entregable 1 exige para la Wiki: justificación de la estructura de carpetas, diagrama de secuencia de la funcionalidad más compleja y explicación de la preparación para un API Gateway.
